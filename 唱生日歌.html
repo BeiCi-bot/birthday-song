@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎂 专属生日歌祝福 - Gitee Pages版</title>
+    <meta name="description" content="输入好友名字，生成专属生日歌祝福，分享温暖与快乐">
+
+    <!-- Gitee Pages优化 -->
+    <meta name="generator" content="Gitee Pages">
+    <link rel="canonical" href="https://你的用户名.gitee.io/birthday-song/">
+
+    <style>
+        body {
+            font-family: 'Microsoft YaHei', sans-serif;
+            text-align: center;
+            background: linear-gradient(135deg, #ff6b6b, #ff8e53);
+            color: white;
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+        }
+        input {
+            padding: 12px;
+            font-size: 18px;
+            border: none;
+            border-radius: 10px;
+            margin: 10px;
+            width: 80%;
+        }
+        button {
+            background: #4CAF50;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 25px;
+            font-size: 18px;
+            cursor: pointer;
+            margin: 20px;
+            transition: all 0.3s;
+        }
+        button:hover {
+            background: #45a049;
+            transform: scale(1.05);
+        }
+        .lyrics {
+            font-size: 20px;
+            line-height: 1.6;
+            margin: 20px 0;
+            animation: fadeIn 1s;
+        }
+        .cake {
+            font-size: 24px;
+            margin: 20px 0;
+        }
+        .gitee-info {
+            margin-top: 30px;
+            font-size: 14px;
+            color: rgba(255,255,255,0.7);
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 移动端优化 */
+        @media (max-width: 600px) {
+            .container {
+                padding: 15px;
+                margin: 10px;
+            }
+            input {
+                width: 90%;
+                font-size: 16px;
+            }
+            button {
+                padding: 12px 25px;
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎂 生日歌祝福生成器 🎂</h1>
+        <p style="font-size: 16px; opacity: 0.8;">Powered by Gitee Pages</p>
+
+        <input type="text" id="nameInput" placeholder="请输入寿星的名字">
+        <br>
+        <button onclick="startCelebration()">开始庆祝 🎉</button>
+
+        <div id="celebrationArea" style="display:none;">
+            <div class="cake">
+                🎂🎂🎂🎂🎂<br>
+                ███████<br>
+                █████████<br>
+                ███████████<br>
+                | |<br>
+            </div>
+
+            <div id="lyrics"></div>
+
+            <div id="wishes"></div>
+        </div>
+
+        <div class="gitee-info">
+            <p>💡 提示：此页面托管在Gitee Pages，国内访问速度快</p>
+            <p>🔗 分享链接：https://你的用户名.gitee.io/birthday-song/</p>
+        </div>
+    </div>
+
+    <script>
+        function startCelebration() {
+            const name = document.getElementById('nameInput').value.trim();
+            if (!name) {
+                alert('请输入寿星的名字！');
+                return;
+            }
+
+            document.getElementById('celebrationArea').style.display = 'block';
+            singSong(name);
+        }
+
+        function singSong(name) {
+            const lyrics = [
+                "祝你生日快乐，祝你生日快乐",
+                `祝你生日快乐，亲爱的${name}`,
+                "祝你生日快乐！",
+                "Happy birthday to you",
+                "Happy birthday to you",
+                `Happy birthday dear ${name}`,
+                "Happy birthday to you!"
+            ];
+
+            const wishes = [
+                `🎁 祝 ${name} 生日快乐！`,
+                "愿新的一岁心想事成！",
+                "身体健康，万事如意！",
+                "🎉 生日快乐！"
+            ];
+
+            const lyricsDiv = document.getElementById('lyrics');
+            const wishesDiv = document.getElementById('wishes');
+
+            // 清空之前的内容
+            lyricsDiv.innerHTML = '';
+            wishesDiv.innerHTML = '';
+
+            // 逐句显示歌词
+            lyrics.forEach((line, index) => {
+                setTimeout(() => {
+                    const p = document.createElement('p');
+                    p.className = 'lyrics';
+                    p.textContent = `🎤 ${line}`;
+                    lyricsDiv.appendChild(p);
+                    lyricsDiv.scrollTop = lyricsDiv.scrollHeight;
+                }, index * 1500);
+            });
+
+            // 显示祝福
+            setTimeout(() => {
+                wishes.forEach((wish, index) => {
+                    setTimeout(() => {
+                        const p = document.createElement('p');
+                        p.className = 'lyrics';
+                        p.textContent = wish;
+                        wishesDiv.appendChild(p);
+                        wishesDiv.scrollTop = wishesDiv.scrollHeight;
+                    }, index * 2000);
+                });
+            }, lyrics.length * 1500);
+        }
+
+        // 添加键盘支持
+        document.getElementById('nameInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                startCelebration();
+            }
+        });
+    </script>
+</body>
+</html>
